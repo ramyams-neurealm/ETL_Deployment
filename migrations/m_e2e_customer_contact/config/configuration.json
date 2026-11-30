@@ -1,0 +1,34 @@
+{
+  "manual_actions": [
+    "Verify that the target system supports the same data types and constraints as the source system.",
+    "Ensure that the transformation logic for filtering and normalizing email addresses is correctly implemented in the target ETL tool."
+  ],
+  "mapping_name": "m_e2e_customer_contact",
+  "runtime": {
+    "engine": "Databricks",
+    "framework": "PySpark",
+    "parameters": [],
+    "target_framework": "PYSPARK",
+    "target_platform": "DATABRICKS"
+  },
+  "source": {
+    "datasets": [
+      {
+        "connection_name": null,
+        "dataset_type": "SOURCE",
+        "name": "SRC_CUSTOMER_CONTACT"
+      }
+    ],
+    "name": "SRC_CUSTOMER_CONTACT"
+  },
+  "target": {
+    "datasets": [
+      {
+        "connection_name": null,
+        "dataset_type": "TARGET",
+        "name": "TGT_CUSTOMER_CONTACT"
+      }
+    ],
+    "name": "TGT_CUSTOMER_CONTACT"
+  }
+}
