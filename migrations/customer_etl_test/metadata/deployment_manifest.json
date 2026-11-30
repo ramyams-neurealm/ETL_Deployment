@@ -1,0 +1,1898 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": 1415,
+      "artifact_type": "CONFIGURATION",
+      "content_hash": "4fce10169664db3033a17da05a24eaac9fcbf31261ca98b7595c8011c61f2bfb",
+      "file_name": "customer_etl_test_config.json",
+      "git_path": "migrations/customer_etl_test/config/customer_etl_test_config.json"
+    },
+    {
+      "artifact_id": 1413,
+      "artifact_type": "PYSPARK_CODE",
+      "content_hash": "6a26ae9afe9303875f62777488e3ebabb2ae5a32c201c0ae9c3ac9ae6350ab73",
+      "file_name": "customer_etl_test.py",
+      "git_path": "migrations/customer_etl_test/src/customer_etl_test.py"
+    },
+    {
+      "artifact_id": 1414,
+      "artifact_type": "UNIT_TEST",
+      "content_hash": "26638f30df2ea7c79020fbd5a4ac0de308fdcac0dee3276a6a1eee47c00bd9de",
+      "file_name": "test_customer_etl_test.py",
+      "git_path": "migrations/customer_etl_test/tests/test_customer_etl_test.py"
+    }
+  ],
+  "branch_name": "neuflow/customer_etl_test/9248249c",
+  "deployed_at": "2026-11-30T09:59:24.222769+00:00",
+  "mapping_id": 550,
+  "mapping_name": "customer_etl_test",
+  "repository_id": 564,
+  "validation_evidence": {
+    "confidence_index": 0.94,
+    "data_files": {},
+    "deployable": true,
+    "failure_reason": null,
+    "full_reference_coverage": true,
+    "gliner_confidence": 0.0,
+    "gliner_decision": "DISABLED",
+    "gliner_uncertain": false,
+    "human_review_required": false,
+    "mapping_name": "customer_etl_test",
+    "match_percentage": 100.0,
+    "minimum_functional_parity": 0.95,
+    "oracle_strength": "STRONG",
+    "recommendation": null,
+    "reference_execution_mode": "RELATIONAL_IR",
+    "rows_compared": 2,
+    "schema_validation": "PASSED",
+    "stages": [
+      {
+        "agent_name": "SCHEMA_CONTRACT_VALIDATOR",
+        "agent_version": "1.0.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "DETERMINISTIC_SOURCE_CONTRACT",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "errors": [],
+          "stage": "SCHEMA_VALIDATION",
+          "status": "PASSED",
+          "warnings": []
+        },
+        "stage_name": "SCHEMA_VALIDATION",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "TEST_PLAN_AGENT",
+        "agent_version": "1.0.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "DETERMINISTIC_METADATA",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "mapping_name": "customer_etl_test",
+          "test_cases": [
+            {
+              "category": "ARTIFACT",
+              "evidence_payload": {},
+              "expected_result": "PySpark, unit-test, and configuration artifacts are present.",
+              "severity": "CRITICAL",
+              "test_id": "STATIC-001",
+              "test_name": "Required artifacts"
+            },
+            {
+              "category": "SYNTAX",
+              "evidence_payload": {},
+              "expected_result": "Generated PySpark parses as Python.",
+              "severity": "CRITICAL",
+              "test_id": "STATIC-002",
+              "test_name": "PySpark syntax"
+            },
+            {
+              "category": "SYNTAX",
+              "evidence_payload": {},
+              "expected_result": "Generated unit tests parse as Python.",
+              "severity": "HIGH",
+              "test_id": "STATIC-003",
+              "test_name": "Unit-test syntax"
+            },
+            {
+              "category": "CONFIGURATION",
+              "evidence_payload": {},
+              "expected_result": "Configuration is a valid JSON object.",
+              "severity": "HIGH",
+              "test_id": "STATIC-004",
+              "test_name": "Configuration JSON"
+            },
+            {
+              "category": "RUNTIME_SAFETY",
+              "evidence_payload": {},
+              "expected_result": "No placeholder paths, global SparkSession creation, or spark.stop calls.",
+              "severity": "CRITICAL",
+              "test_id": "STATIC-005",
+              "test_name": "Databricks runtime safety"
+            },
+            {
+              "category": "SECURITY",
+              "evidence_payload": {},
+              "expected_result": "No credentials or secret markers are embedded.",
+              "severity": "CRITICAL",
+              "test_id": "STATIC-006",
+              "test_name": "Embedded secret detection"
+            },
+            {
+              "category": "SECURITY",
+              "evidence_payload": {},
+              "expected_result": "Generated tests use no prohibited network or process imports.",
+              "severity": "CRITICAL",
+              "test_id": "STATIC-007",
+              "test_name": "Safe test imports"
+            },
+            {
+              "category": "FUNCTIONAL_PARITY",
+              "evidence_payload": {},
+              "expected_result": "All canonical sources are represented.",
+              "severity": "HIGH",
+              "test_id": "PARITY-001",
+              "test_name": "Source coverage"
+            },
+            {
+              "category": "FUNCTIONAL_PARITY",
+              "evidence_payload": {},
+              "expected_result": "All canonical targets are represented.",
+              "severity": "HIGH",
+              "test_id": "PARITY-002",
+              "test_name": "Target coverage"
+            },
+            {
+              "category": "FUNCTIONAL_PARITY",
+              "evidence_payload": {},
+              "expected_result": "All target fields are represented.",
+              "severity": "HIGH",
+              "test_id": "PARITY-003",
+              "test_name": "Target-field coverage"
+            },
+            {
+              "category": "BUSINESS_RULE",
+              "evidence_payload": {},
+              "expected_result": "All grounded business rules are represented.",
+              "severity": "HIGH",
+              "test_id": "PARITY-004",
+              "test_name": "Business-rule coverage"
+            },
+            {
+              "category": "LINEAGE",
+              "evidence_payload": {},
+              "expected_result": "All target fields have resolved lineage.",
+              "severity": "HIGH",
+              "test_id": "PARITY-005",
+              "test_name": "Lineage coverage"
+            },
+            {
+              "category": "SCHEMA",
+              "evidence_payload": {},
+              "expected_result": "Decimal precision and scale are preserved.",
+              "severity": "HIGH",
+              "test_id": "PARITY-006",
+              "test_name": "Precision and scale coverage"
+            },
+            {
+              "category": "FUNCTIONAL_PARITY",
+              "evidence_payload": {},
+              "expected_result": "Overall parity meets the configured threshold.",
+              "severity": "CRITICAL",
+              "test_id": "PARITY-007",
+              "test_name": "Overall functional parity"
+            },
+            {
+              "category": "BUSINESS_RULE",
+              "evidence_payload": {
+                "source_expression": "in.customer_id",
+                "source_object": "Reformat_Customer"
+              },
+              "expected_result": "Generated implementation preserves the grounded rule.",
+              "severity": "HIGH",
+              "test_id": "RULE-001",
+              "test_name": "The customer_id field is directly mapped from the input source to the output target without transformation."
+            },
+            {
+              "category": "BUSINESS_RULE",
+              "evidence_payload": {
+                "source_expression": "string_upcase(string_lrtrim(in.customer_name))",
+                "source_object": "Reformat_Customer"
+              },
+              "expected_result": "Generated implementation preserves the grounded rule.",
+              "severity": "HIGH",
+              "test_id": "RULE-002",
+              "test_name": "The customer_name_upper field is derived by trimming whitespace from the customer_name field and converting it to uppercase."
+            },
+            {
+              "category": "BUSINESS_RULE",
+              "evidence_payload": {
+                "source_expression": "in.country",
+                "source_object": "Reformat_Customer"
+              },
+              "expected_result": "Generated implementation preserves the grounded rule.",
+              "severity": "HIGH",
+              "test_id": "RULE-003",
+              "test_name": "The country field is directly mapped from the input source to the output target without transformation."
+            },
+            {
+              "category": "BUSINESS_RULE",
+              "evidence_payload": {
+                "source_expression": "date_year(in.signup_date)",
+                "source_object": "Reformat_Customer"
+              },
+              "expected_result": "Generated implementation preserves the grounded rule.",
+              "severity": "HIGH",
+              "test_id": "RULE-004",
+              "test_name": "The signup_year field is derived by extracting the year from the signup_date field."
+            }
+          ],
+          "test_count": 18
+        },
+        "stage_name": "TEST_PLANNING",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "SYNTHETIC_TEST_DATA_AGENT",
+        "agent_version": "1.1.0",
+        "error_message": null,
+        "input_tokens": 6138,
+        "model_name": "gpt-4o-2024-08-06",
+        "output_tokens": 751,
+        "prompt_name": "ETL_SYNTHETIC_VALIDATION_DATA",
+        "prompt_version": "1.1.0",
+        "response_payload": {
+          "comparison_keys": [
+            "customer_id",
+            "country"
+          ],
+          "generation_notes": [
+            "Generated scenarios cover happy path, negative filtering, null handling, boundary conditions, and business rule validation.",
+            "Each scenario is designed to test specific aspects of the ETL process, including transformations and filters."
+          ],
+          "mapping_name": "customer_etl_test",
+          "scenarios": [
+            {
+              "category": "HAPPY_PATH",
+              "description": "A valid customer record from the US that passes through all transformations and filters.",
+              "expected_behavior": "The record should be included in the output with customer_name_upper as 'JOHN DOE' and signup_year as 2020.",
+              "input_rows": [
+                {
+                  "cells": [
+                    {
+                      "field_name": "customer_id",
+                      "value": 123456789012345678
+                    },
+                    {
+                      "field_name": "customer_name",
+                      "value": " John Doe "
+                    },
+                    {
+                      "field_name": "country",
+                      "value": "US"
+                    },
+                    {
+                      "field_name": "signup_date",
+                      "value": "2020-05-15"
+                    }
+                  ]
+                }
+              ],
+              "severity": "LOW",
+              "source_expression": null,
+              "test_id": "SYN-001",
+              "title": "Valid US Customer Data"
+            },
+            {
+              "category": "NEGATIVE",
+              "description": "A customer record from a country other than the US, which should be filtered out.",
+              "expected_behavior": "The record should be excluded from the output due to the country filter.",
+              "input_rows": [
+                {
+                  "cells": [
+                    {
+                      "field_name": "customer_id",
+                      "value": 987654321012345678
+                    },
+                    {
+                      "field_name": "customer_name",
+                      "value": " Jane Smith "
+                    },
+                    {
+                      "field_name": "country",
+                      "value": "CA"
+                    },
+                    {
+                      "field_name": "signup_date",
+                      "value": "2019-11-23"
+                    }
+                  ]
+                }
+              ],
+              "severity": "LOW",
+              "source_expression": "country == \"${TARGET_COUNTRY}\"",
+              "test_id": "SYN-002",
+              "title": "Non-US Customer Data"
+            },
+            {
+              "category": "NULL_HANDLING",
+              "description": "A customer record with a null customer_name field to test null handling in transformations.",
+              "expected_behavior": "The transformation should handle the null customer_name gracefully, potentially resulting in a null or default value for customer_name_upper.",
+              "input_rows": [
+                {
+                  "cells": [
+                    {
+                      "field_name": "customer_id",
+                      "value": 112233445566778899
+                    },
+                    {
+                      "field_name": "customer_name",
+                      "value": null
+                    },
+                    {
+                      "field_name": "country",
+                      "value": "US"
+                    },
+                    {
+                      "field_name": "signup_date",
+                      "value": "2021-07-30"
+                    }
+                  ]
+                }
+              ],
+              "severity": "LOW",
+              "source_expression": "string_upcase(string_lrtrim(in.customer_name))",
+              "test_id": "SYN-003",
+              "title": "Null Customer Name"
+            },
+            {
+              "category": "BOUNDARY",
+              "description": "A customer record with the maximum possible customer_id value to test boundary conditions.",
+              "expected_behavior": "The record should be processed correctly with customer_name_upper as 'MAX BOUNDARY' and signup_year as 2022.",
+              "input_rows": [
+                {
+                  "cells": [
+                    {
+                      "field_name": "customer_id",
+                      "value": 9223372036854775807
+                    },
+                    {
+                      "field_name": "customer_name",
+                      "value": " Max Boundary "
+                    },
+                    {
+                      "field_name": "country",
+                      "value": "US"
+                    },
+                    {
+                      "field_name": "signup_date",
+                      "value": "2022-01-01"
+                    }
+                  ]
+                }
+              ],
+              "severity": "LOW",
+              "source_expression": null,
+              "test_id": "SYN-004",
+              "title": "Boundary Test for Customer ID"
+            },
+            {
+              "category": "BUSINESS_RULE",
+              "description": "A customer record to validate the transformation of customer_name to customer_name_upper.",
+              "expected_behavior": "The customer_name should be trimmed and converted to uppercase, resulting in 'ALICE WONDERLAND'.",
+              "input_rows": [
+                {
+                  "cells": [
+                    {
+                      "field_name": "customer_id",
+                      "value": 223344556677889900
+                    },
+                    {
+                      "field_name": "customer_name",
+                      "value": " Alice Wonderland "
+                    },
+                    {
+                      "field_name": "country",
+                      "value": "US"
+                    },
+                    {
+                      "field_name": "signup_date",
+                      "value": "2018-03-14"
+                    }
+                  ]
+                }
+              ],
+              "severity": "LOW",
+              "source_expression": "string_upcase(string_lrtrim(in.customer_name))",
+              "test_id": "SYN-005",
+              "title": "Valid Customer Name Transformation"
+            }
+          ]
+        },
+        "stage_name": "SYNTHETIC_DATA_GENERATION",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "SYNTHETIC_DATA_VALIDATOR",
+        "agent_version": "1.5.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "DETERMINISTIC_SCHEMA",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "scenario_coverage": 1.0,
+          "schema_coverage": 1.0,
+          "status": "PASSED",
+          "valid_row_count": 1000
+        },
+        "stage_name": "SYNTHETIC_DATA_VALIDATION",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "REFERENCE_PLAN_GENERATOR",
+        "agent_version": "1.4.0",
+        "error_message": null,
+        "input_tokens": 7017,
+        "model_name": "gpt-4o-2024-08-06",
+        "output_tokens": 652,
+        "prompt_name": "ETL_REFERENCE_RELATIONAL_IR",
+        "prompt_version": "1.0.0",
+        "response_payload": {
+          "assumptions": [],
+          "comparison_keys": [
+            "customer_id"
+          ],
+          "invariants": [
+            {
+              "description": "customer_id is non-nullable in the target.",
+              "expression": null,
+              "fields": [
+                "customer_id"
+              ],
+              "invariant_id": "INV-001",
+              "invariant_type": "NON_NULL"
+            },
+            {
+              "description": "customer_name_upper is non-nullable in the target.",
+              "expression": null,
+              "fields": [
+                "customer_name_upper"
+              ],
+              "invariant_id": "INV-002",
+              "invariant_type": "NON_NULL"
+            },
+            {
+              "description": "country is non-nullable in the target.",
+              "expression": null,
+              "fields": [
+                "country"
+              ],
+              "invariant_id": "INV-003",
+              "invariant_type": "NON_NULL"
+            },
+            {
+              "description": "signup_year is non-nullable in the target.",
+              "expression": null,
+              "fields": [
+                "signup_year"
+              ],
+              "invariant_id": "INV-004",
+              "invariant_type": "NON_NULL"
+            }
+          ],
+          "mapping_name": "customer_etl_test",
+          "operations": [
+            {
+              "aggregates": [],
+              "columns": [
+                "customer_id",
+                "customer_name",
+                "country",
+                "signup_date"
+              ],
+              "condition": null,
+              "deduplicate_keys": [],
+              "expressions": [],
+              "group_by": [],
+              "input_name": "Input_Customer_Table",
+              "join_type": null,
+              "left_keys": [],
+              "operation": "PASSTHROUGH",
+              "operation_id": "REF-001",
+              "output_name": "Filter_Active_US",
+              "rename_from": null,
+              "rename_to": null,
+              "right_input_name": null,
+              "right_keys": [],
+              "route_name": null,
+              "sort_fields": [],
+              "union_inputs": []
+            },
+            {
+              "aggregates": [],
+              "columns": [],
+              "condition": "country == \"US\"",
+              "deduplicate_keys": [],
+              "expressions": [],
+              "group_by": [],
+              "input_name": "Filter_Active_US",
+              "join_type": null,
+              "left_keys": [],
+              "operation": "FILTER",
+              "operation_id": "REF-002",
+              "output_name": "Reformat_Customer",
+              "rename_from": null,
+              "rename_to": null,
+              "right_input_name": null,
+              "right_keys": [],
+              "route_name": null,
+              "sort_fields": [],
+              "union_inputs": []
+            },
+            {
+              "aggregates": [],
+              "columns": [],
+              "condition": null,
+              "deduplicate_keys": [],
+              "expressions": [
+                {
+                  "expression": "UPPER(TRIM(customer_name))",
+                  "output_field": "customer_name_upper"
+                },
+                {
+                  "expression": "YEAR(signup_date)",
+                  "output_field": "signup_year"
+                }
+              ],
+              "group_by": [],
+              "input_name": "Reformat_Customer",
+              "join_type": null,
+              "left_keys": [],
+              "operation": "DERIVE",
+              "operation_id": "REF-003",
+              "output_name": "Output_US_Customers",
+              "rename_from": null,
+              "rename_to": null,
+              "right_input_name": null,
+              "right_keys": [],
+              "route_name": null,
+              "sort_fields": [],
+              "union_inputs": []
+            },
+            {
+              "aggregates": [],
+              "columns": [
+                "customer_id",
+                "customer_name_upper",
+                "country",
+                "signup_year"
+              ],
+              "condition": null,
+              "deduplicate_keys": [],
+              "expressions": [],
+              "group_by": [],
+              "input_name": "Output_US_Customers",
+              "join_type": null,
+              "left_keys": [],
+              "operation": "PROJECT",
+              "operation_id": "REF-004",
+              "output_name": "Output_US_Customers",
+              "rename_from": null,
+              "rename_to": null,
+              "right_input_name": null,
+              "right_keys": [],
+              "route_name": null,
+              "sort_fields": [],
+              "union_inputs": []
+            }
+          ],
+          "output_name": "Output_US_Customers",
+          "plan_version": "1.0",
+          "primary_input": "Input_Customer_Table",
+          "source_evidence": [
+            "country == \"${TARGET_COUNTRY}\"",
+            "string_upcase(string_lrtrim(in.customer_name))",
+            "date_year(in.signup_date)"
+          ]
+        },
+        "stage_name": "REFERENCE_PLAN_GENERATION",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "REFERENCE_PLAN_VALIDATOR",
+        "agent_version": "1.3.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "DETERMINISTIC_IR_VALIDATOR",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "full_reference_coverage": true,
+          "issues": [],
+          "referenced_inputs": [
+            "Filter_Active_US",
+            "Input_Customer_Table",
+            "Output_US_Customers",
+            "Reformat_Customer"
+          ],
+          "safe_to_execute": true,
+          "status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "stage_name": "REFERENCE_PLAN_VALIDATION",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "STATIC_VALIDATION_AGENT",
+        "agent_version": "2.0.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "DETERMINISTIC_AST",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "checks": [
+            {
+              "check_name": "REQUIRED_ARTIFACTS",
+              "details": "All required artifacts are present.",
+              "passed": true,
+              "severity": "HIGH"
+            },
+            {
+              "check_name": "PYSPARK_CODE_SYNTAX",
+              "details": "PYSPARK_CODE parses as Python.",
+              "passed": true,
+              "severity": "HIGH"
+            },
+            {
+              "check_name": "UNIT_TEST_SYNTAX",
+              "details": "UNIT_TEST parses as Python.",
+              "passed": true,
+              "severity": "HIGH"
+            },
+            {
+              "check_name": "CONFIGURATION_JSON",
+              "details": "Configuration contains valid JSON.",
+              "passed": true,
+              "severity": "HIGH"
+            },
+            {
+              "check_name": "DATABRICKS_RUNTIME_SAFETY",
+              "details": "No unsafe production runtime patterns found.",
+              "passed": true,
+              "severity": "HIGH"
+            },
+            {
+              "check_name": "NO_EMBEDDED_SECRETS",
+              "details": "No secret markers found.",
+              "passed": true,
+              "severity": "HIGH"
+            },
+            {
+              "check_name": "SAFE_TEST_IMPORTS",
+              "details": "No prohibited imports found.",
+              "passed": true,
+              "severity": "HIGH"
+            }
+          ],
+          "failed_count": 0,
+          "passed_count": 7,
+          "safe_to_execute_tests": true,
+          "status": "PASSED"
+        },
+        "stage_name": "STATIC_VALIDATION",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "UNIT_TEST_EXECUTION_AGENT",
+        "agent_version": "2.2.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "DETERMINISTIC_PYTEST_JSON",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "failed": 0,
+          "passed": 3,
+          "skipped": 0,
+          "status": "PASSED",
+          "stderr": "ERROR: The process with PID 19224 (child process of PID 10776) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 10776 (child process of PID 34272) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 34272 (child process of PID 40248) could not be terminated.\nReason: The operation attempted is not supported.\n\n",
+          "stdout": "...                                                                      [100%]\n============================== warnings summary ===============================\ntest_customer_etl_test.py::test_001_scenario_1_filter_and_reformat_us_customers\n  C:\\Users\\viaan.sharma\\Downloads\\ETL-CC-dev-viaan\\.venv\\Lib\\site-packages\\pyspark\\testing\\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.\n    require_minimum_pandas_version()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 1 warning in 60.09s (0:01:00)\n",
+          "test_cases": [
+            {
+              "category": "UNIT_TEST",
+              "details": "Test completed successfully.",
+              "duration_seconds": 45.7637,
+              "evidence": {
+                "line": 16,
+                "node_id": "test_customer_etl_test.py::test_001_scenario_1_filter_and_reformat_us_customers",
+                "outcome": "passed",
+                "pytest_exit_code": 0,
+                "stderr": "ERROR: The process with PID 19224 (child process of PID 10776) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 10776 (child process of PID 34272) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 34272 (child process of PID 40248) could not be terminated.\nReason: The operation attempted is not supported.\n\n",
+                "stdout": "...                                                                      [100%]\n============================== warnings summary ===============================\ntest_customer_etl_test.py::test_001_scenario_1_filter_and_reformat_us_customers\n  C:\\Users\\viaan.sharma\\Downloads\\ETL-CC-dev-viaan\\.venv\\Lib\\site-packages\\pyspark\\testing\\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.\n    require_minimum_pandas_version()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 1 warning in 60.09s (0:01:00)\n"
+              },
+              "status": "PASSED",
+              "test_id": "UNIT-001",
+              "title": "test_001_scenario_1_filter_and_reformat_us_customers"
+            },
+            {
+              "category": "UNIT_TEST",
+              "details": "Test completed successfully.",
+              "duration_seconds": 6.0615,
+              "evidence": {
+                "line": 30,
+                "node_id": "test_customer_etl_test.py::test_002_scenario_2_no_us_customers",
+                "outcome": "passed",
+                "pytest_exit_code": 0,
+                "stderr": "ERROR: The process with PID 19224 (child process of PID 10776) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 10776 (child process of PID 34272) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 34272 (child process of PID 40248) could not be terminated.\nReason: The operation attempted is not supported.\n\n",
+                "stdout": "...                                                                      [100%]\n============================== warnings summary ===============================\ntest_customer_etl_test.py::test_001_scenario_1_filter_and_reformat_us_customers\n  C:\\Users\\viaan.sharma\\Downloads\\ETL-CC-dev-viaan\\.venv\\Lib\\site-packages\\pyspark\\testing\\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.\n    require_minimum_pandas_version()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 1 warning in 60.09s (0:01:00)\n"
+              },
+              "status": "PASSED",
+              "test_id": "UNIT-002",
+              "title": "test_002_scenario_2_no_us_customers"
+            },
+            {
+              "category": "UNIT_TEST",
+              "details": "Test completed successfully.",
+              "duration_seconds": 6.864,
+              "evidence": {
+                "line": 44,
+                "node_id": "test_customer_etl_test.py::test_003_scenario_3_boundary_case_empty_customer_name",
+                "outcome": "passed",
+                "pytest_exit_code": 0,
+                "stderr": "ERROR: The process with PID 19224 (child process of PID 10776) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 10776 (child process of PID 34272) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 34272 (child process of PID 40248) could not be terminated.\nReason: The operation attempted is not supported.\n\n",
+                "stdout": "...                                                                      [100%]\n============================== warnings summary ===============================\ntest_customer_etl_test.py::test_001_scenario_1_filter_and_reformat_us_customers\n  C:\\Users\\viaan.sharma\\Downloads\\ETL-CC-dev-viaan\\.venv\\Lib\\site-packages\\pyspark\\testing\\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.\n    require_minimum_pandas_version()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 1 warning in 60.09s (0:01:00)\n"
+              },
+              "status": "PASSED",
+              "test_id": "UNIT-003",
+              "title": "test_003_scenario_3_boundary_case_empty_customer_name"
+            }
+          ]
+        },
+        "stage_name": "UNIT_TEST_EXECUTION",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "FUNCTIONAL_PARITY_AGENT",
+        "agent_version": "2.0.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "DETERMINISTIC_COVERAGE",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "business_rule_coverage": 1.0,
+          "lineage_coverage": 1.0,
+          "overall_functional_parity": 1.0,
+          "precision_scale_coverage": 1.0,
+          "source_coverage": 1.0,
+          "status": "PASSED",
+          "target_coverage": 1.0,
+          "target_field_coverage": 1.0
+        },
+        "stage_name": "STATIC_IMPLEMENTATION_COVERAGE",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "REFERENCE_EXECUTION_COORDINATOR",
+        "agent_version": "1.4.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "DETERMINISTIC_RELATIONAL_IR",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "error_message": null,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "invariant_results": [
+            {
+              "details": "customer_id is non-nullable in the target.",
+              "evaluation_details": null,
+              "invariant_id": "INV-001",
+              "invariant_type": "NON_NULL",
+              "passed": true
+            },
+            {
+              "details": "customer_name_upper is non-nullable in the target.",
+              "evaluation_details": null,
+              "invariant_id": "INV-002",
+              "invariant_type": "NON_NULL",
+              "passed": true
+            },
+            {
+              "details": "country is non-nullable in the target.",
+              "evaluation_details": null,
+              "invariant_id": "INV-003",
+              "invariant_type": "NON_NULL",
+              "passed": true
+            },
+            {
+              "details": "signup_year is non-nullable in the target.",
+              "evaluation_details": null,
+              "invariant_id": "INV-004",
+              "invariant_type": "NON_NULL",
+              "passed": true
+            }
+          ],
+          "oracle_strength": "STRONG",
+          "reference_execution_mode": "RELATIONAL_IR",
+          "row_count": 2,
+          "rows": [
+            {
+              "country": "US",
+              "customer_id": "123456789012345678",
+              "customer_name_upper": "JOHN DOE",
+              "signup_year": 2020
+            },
+            {
+              "country": "US",
+              "customer_id": "223344556677889900",
+              "customer_name_upper": "ALICE WONDERLAND",
+              "signup_year": 2018
+            }
+          ],
+          "status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "stage_name": "REFERENCE_EXECUTION",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "TARGET_EXECUTION_ADAPTER",
+        "agent_version": "1.1.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "ISOLATED_PYSPARK_SUBPROCESS",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "error_message": null,
+          "error_type": null,
+          "message": null,
+          "row_count": 2,
+          "rows": [
+            {
+              "country": "US",
+              "customer_id": "123456789012345678",
+              "customer_name_upper": "JOHN DOE",
+              "signup_year": "2020"
+            },
+            {
+              "country": "US",
+              "customer_id": "223344556677889900",
+              "customer_name_upper": "ALICE WONDERLAND",
+              "signup_year": "2018"
+            }
+          ],
+          "stage": "TARGET_EXECUTION",
+          "status": "PASSED",
+          "stderr": "WARNING: Using incubator modules: jdk.incubator.vector\nWARNING: package sun.security.action not in java.base\n26/11/30 15:28:53 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems\nUsing Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties\nSetting default log level to \"WARN\".\nTo adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\nC:\\Users\\viaan.sharma\\Downloads\\ETL-CC-dev-viaan\\.venv\\Lib\\site-packages\\pyspark\\testing\\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.\n  require_minimum_pandas_version()\n26/11/30 15:28:56 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n\n[Stage 0:>                                                          (0 + 1) / 1]\n\n                                                                                \nERROR: The process with PID 34220 (child process of PID 38772) could not be terminated.\nReason: There is no running instance of the task.\n\nERROR: The process with PID 38772 (child process of PID 31880) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 31880 (child process of PID 43248) could not be terminated.\nReason: The operation attempted is not supported.\n\n",
+          "stdout": "",
+          "target_rows": {
+            "Output_US_Customers": [
+              {
+                "country": "US",
+                "customer_id": "123456789012345678",
+                "customer_name_upper": "JOHN DOE",
+                "signup_year": "2020"
+              },
+              {
+                "country": "US",
+                "customer_id": "223344556677889900",
+                "customer_name_upper": "ALICE WONDERLAND",
+                "signup_year": "2018"
+              }
+            ]
+          }
+        },
+        "stage_name": "TARGET_EXECUTION",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_name": "MATCHFLOW_COMPARATOR",
+        "agent_version": "1.2.0",
+        "error_message": null,
+        "input_tokens": 0,
+        "model_name": "DETERMINISTIC_COMPARATOR",
+        "output_tokens": 0,
+        "prompt_name": null,
+        "prompt_version": null,
+        "response_payload": {
+          "additional_rows": 0,
+          "comparison_keys": [
+            "customer_id"
+          ],
+          "different_rows": 0,
+          "ignored_runtime_columns": [],
+          "match_percentage": 100.0,
+          "matched_rows": 2,
+          "missing_rows": 0,
+          "rows_compared": 2,
+          "sample_differences": []
+        },
+        "stage_name": "DATA_COMPARISON",
+        "status": "COMPLETED"
+      }
+    ],
+    "status": "PASSED",
+    "target_execution": "PASSED",
+    "test_cases": [
+      {
+        "actual_result": "Generated and schema-validated.",
+        "category": "SYNTHETIC_DATA",
+        "details": "A valid customer record from the US that passes through all transformations and filters.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "input_rows": [
+            {
+              "country": "US",
+              "customer_id": 123456789012345678,
+              "customer_name": " John Doe ",
+              "signup_date": "2020-05-15"
+            }
+          ],
+          "scenario_category": "HAPPY_PATH",
+          "source_expression": null
+        },
+        "expected_result": "The record should be included in the output with customer_name_upper as 'JOHN DOE' and signup_year as 2020.",
+        "severity": "LOW",
+        "status": "PASSED",
+        "test_id": "SYN-001",
+        "test_name": "Valid US Customer Data"
+      },
+      {
+        "actual_result": "Generated and schema-validated.",
+        "category": "SYNTHETIC_DATA",
+        "details": "A customer record from a country other than the US, which should be filtered out.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "input_rows": [
+            {
+              "country": "CA",
+              "customer_id": 987654321012345678,
+              "customer_name": " Jane Smith ",
+              "signup_date": "2019-11-23"
+            }
+          ],
+          "scenario_category": "NEGATIVE",
+          "source_expression": "country == \"${TARGET_COUNTRY}\""
+        },
+        "expected_result": "The record should be excluded from the output due to the country filter.",
+        "severity": "LOW",
+        "status": "PASSED",
+        "test_id": "SYN-002",
+        "test_name": "Non-US Customer Data"
+      },
+      {
+        "actual_result": "Generated and schema-validated.",
+        "category": "SYNTHETIC_DATA",
+        "details": "A customer record with a null customer_name field to test null handling in transformations.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "input_rows": [
+            {
+              "country": "US",
+              "customer_id": 112233445566778899,
+              "customer_name": null,
+              "signup_date": "2021-07-30"
+            }
+          ],
+          "scenario_category": "NULL_HANDLING",
+          "source_expression": "string_upcase(string_lrtrim(in.customer_name))"
+        },
+        "expected_result": "The transformation should handle the null customer_name gracefully, potentially resulting in a null or default value for customer_name_upper.",
+        "severity": "LOW",
+        "status": "PASSED",
+        "test_id": "SYN-003",
+        "test_name": "Null Customer Name"
+      },
+      {
+        "actual_result": "Generated and schema-validated.",
+        "category": "SYNTHETIC_DATA",
+        "details": "A customer record with the maximum possible customer_id value to test boundary conditions.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "input_rows": [
+            {
+              "country": "US",
+              "customer_id": 9223372036854775807,
+              "customer_name": " Max Boundary ",
+              "signup_date": "2022-01-01"
+            }
+          ],
+          "scenario_category": "BOUNDARY",
+          "source_expression": null
+        },
+        "expected_result": "The record should be processed correctly with customer_name_upper as 'MAX BOUNDARY' and signup_year as 2022.",
+        "severity": "LOW",
+        "status": "PASSED",
+        "test_id": "SYN-004",
+        "test_name": "Boundary Test for Customer ID"
+      },
+      {
+        "actual_result": "Generated and schema-validated.",
+        "category": "SYNTHETIC_DATA",
+        "details": "A customer record to validate the transformation of customer_name to customer_name_upper.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "input_rows": [
+            {
+              "country": "US",
+              "customer_id": 223344556677889900,
+              "customer_name": " Alice Wonderland ",
+              "signup_date": "2018-03-14"
+            }
+          ],
+          "scenario_category": "BUSINESS_RULE",
+          "source_expression": "string_upcase(string_lrtrim(in.customer_name))"
+        },
+        "expected_result": "The customer_name should be trimmed and converted to uppercase, resulting in 'ALICE WONDERLAND'.",
+        "severity": "LOW",
+        "status": "PASSED",
+        "test_id": "SYN-005",
+        "test_name": "Valid Customer Name Transformation"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "STATIC_VALIDATION",
+        "details": "All required artifacts are present.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "check_name": "REQUIRED_ARTIFACTS"
+        },
+        "expected_result": "Static check passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "STATIC-001",
+        "test_name": "Required Artifacts"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "STATIC_VALIDATION",
+        "details": "PYSPARK_CODE parses as Python.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "check_name": "PYSPARK_CODE_SYNTAX"
+        },
+        "expected_result": "Static check passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "STATIC-002",
+        "test_name": "Pyspark Code Syntax"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "STATIC_VALIDATION",
+        "details": "UNIT_TEST parses as Python.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "check_name": "UNIT_TEST_SYNTAX"
+        },
+        "expected_result": "Static check passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "STATIC-003",
+        "test_name": "Unit Test Syntax"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "STATIC_VALIDATION",
+        "details": "Configuration contains valid JSON.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "check_name": "CONFIGURATION_JSON"
+        },
+        "expected_result": "Static check passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "STATIC-004",
+        "test_name": "Configuration Json"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "STATIC_VALIDATION",
+        "details": "No unsafe production runtime patterns found.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "check_name": "DATABRICKS_RUNTIME_SAFETY"
+        },
+        "expected_result": "Static check passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "STATIC-005",
+        "test_name": "Databricks Runtime Safety"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "STATIC_VALIDATION",
+        "details": "No secret markers found.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "check_name": "NO_EMBEDDED_SECRETS"
+        },
+        "expected_result": "Static check passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "STATIC-006",
+        "test_name": "No Embedded Secrets"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "STATIC_VALIDATION",
+        "details": "No prohibited imports found.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "check_name": "SAFE_TEST_IMPORTS"
+        },
+        "expected_result": "Static check passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "STATIC-007",
+        "test_name": "Safe Test Imports"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "UNIT_TEST",
+        "details": "Test completed successfully.",
+        "duration_seconds": 45.7637,
+        "evidence_payload": {
+          "line": 16,
+          "node_id": "test_customer_etl_test.py::test_001_scenario_1_filter_and_reformat_us_customers",
+          "outcome": "passed",
+          "pytest_exit_code": 0,
+          "stderr": "ERROR: The process with PID 19224 (child process of PID 10776) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 10776 (child process of PID 34272) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 34272 (child process of PID 40248) could not be terminated.\nReason: The operation attempted is not supported.\n\n",
+          "stdout": "...                                                                      [100%]\n============================== warnings summary ===============================\ntest_customer_etl_test.py::test_001_scenario_1_filter_and_reformat_us_customers\n  C:\\Users\\viaan.sharma\\Downloads\\ETL-CC-dev-viaan\\.venv\\Lib\\site-packages\\pyspark\\testing\\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.\n    require_minimum_pandas_version()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 1 warning in 60.09s (0:01:00)\n"
+        },
+        "expected_result": "Generated pytest passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "UNIT-001",
+        "test_name": "test_001_scenario_1_filter_and_reformat_us_customers"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "UNIT_TEST",
+        "details": "Test completed successfully.",
+        "duration_seconds": 6.0615,
+        "evidence_payload": {
+          "line": 30,
+          "node_id": "test_customer_etl_test.py::test_002_scenario_2_no_us_customers",
+          "outcome": "passed",
+          "pytest_exit_code": 0,
+          "stderr": "ERROR: The process with PID 19224 (child process of PID 10776) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 10776 (child process of PID 34272) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 34272 (child process of PID 40248) could not be terminated.\nReason: The operation attempted is not supported.\n\n",
+          "stdout": "...                                                                      [100%]\n============================== warnings summary ===============================\ntest_customer_etl_test.py::test_001_scenario_1_filter_and_reformat_us_customers\n  C:\\Users\\viaan.sharma\\Downloads\\ETL-CC-dev-viaan\\.venv\\Lib\\site-packages\\pyspark\\testing\\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.\n    require_minimum_pandas_version()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 1 warning in 60.09s (0:01:00)\n"
+        },
+        "expected_result": "Generated pytest passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "UNIT-002",
+        "test_name": "test_002_scenario_2_no_us_customers"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "UNIT_TEST",
+        "details": "Test completed successfully.",
+        "duration_seconds": 6.864,
+        "evidence_payload": {
+          "line": 44,
+          "node_id": "test_customer_etl_test.py::test_003_scenario_3_boundary_case_empty_customer_name",
+          "outcome": "passed",
+          "pytest_exit_code": 0,
+          "stderr": "ERROR: The process with PID 19224 (child process of PID 10776) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 10776 (child process of PID 34272) could not be terminated.\nReason: The operation attempted is not supported.\n\nERROR: The process with PID 34272 (child process of PID 40248) could not be terminated.\nReason: The operation attempted is not supported.\n\n",
+          "stdout": "...                                                                      [100%]\n============================== warnings summary ===============================\ntest_customer_etl_test.py::test_001_scenario_1_filter_and_reformat_us_customers\n  C:\\Users\\viaan.sharma\\Downloads\\ETL-CC-dev-viaan\\.venv\\Lib\\site-packages\\pyspark\\testing\\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.\n    require_minimum_pandas_version()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 1 warning in 60.09s (0:01:00)\n"
+        },
+        "expected_result": "Generated pytest passes.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "UNIT-003",
+        "test_name": "test_003_scenario_3_boundary_case_empty_customer_name"
+      },
+      {
+        "actual_result": "1.0000",
+        "category": "FUNCTIONAL_PARITY",
+        "details": "Diagnostic only. MatchFlow is authoritative.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "authoritative": false,
+          "coverage": 1.0,
+          "threshold": 1.0
+        },
+        "expected_result": "Diagnostic coverage >= 1.00.",
+        "severity": "MEDIUM",
+        "status": "PASSED",
+        "test_id": "PARITY-001",
+        "test_name": "Source coverage"
+      },
+      {
+        "actual_result": "1.0000",
+        "category": "FUNCTIONAL_PARITY",
+        "details": "Diagnostic only. MatchFlow is authoritative.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "authoritative": false,
+          "coverage": 1.0,
+          "threshold": 1.0
+        },
+        "expected_result": "Diagnostic coverage >= 1.00.",
+        "severity": "MEDIUM",
+        "status": "PASSED",
+        "test_id": "PARITY-002",
+        "test_name": "Target coverage"
+      },
+      {
+        "actual_result": "1.0000",
+        "category": "FUNCTIONAL_PARITY",
+        "details": "Diagnostic only. MatchFlow is authoritative.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "authoritative": false,
+          "coverage": 1.0,
+          "threshold": 1.0
+        },
+        "expected_result": "Diagnostic coverage >= 1.00.",
+        "severity": "MEDIUM",
+        "status": "PASSED",
+        "test_id": "PARITY-003",
+        "test_name": "Target-field coverage"
+      },
+      {
+        "actual_result": "1.0000",
+        "category": "FUNCTIONAL_PARITY",
+        "details": "Diagnostic only. MatchFlow is authoritative.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "authoritative": false,
+          "coverage": 1.0,
+          "threshold": 1.0
+        },
+        "expected_result": "Diagnostic coverage >= 1.00.",
+        "severity": "MEDIUM",
+        "status": "PASSED",
+        "test_id": "PARITY-004",
+        "test_name": "Business-rule coverage"
+      },
+      {
+        "actual_result": "1.0000",
+        "category": "FUNCTIONAL_PARITY",
+        "details": "Diagnostic only. MatchFlow is authoritative.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "authoritative": false,
+          "coverage": 1.0,
+          "threshold": 1.0
+        },
+        "expected_result": "Diagnostic coverage >= 1.00.",
+        "severity": "MEDIUM",
+        "status": "PASSED",
+        "test_id": "PARITY-005",
+        "test_name": "Lineage coverage"
+      },
+      {
+        "actual_result": "1.0000",
+        "category": "FUNCTIONAL_PARITY",
+        "details": "Diagnostic only. MatchFlow is authoritative.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "authoritative": false,
+          "coverage": 1.0,
+          "threshold": 1.0
+        },
+        "expected_result": "Diagnostic coverage >= 1.00.",
+        "severity": "MEDIUM",
+        "status": "PASSED",
+        "test_id": "PARITY-006",
+        "test_name": "Precision and scale coverage"
+      },
+      {
+        "actual_result": "1.0000",
+        "category": "FUNCTIONAL_PARITY",
+        "details": "Diagnostic only. MatchFlow is authoritative.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "authoritative": false,
+          "coverage": 1.0,
+          "threshold": 0.95
+        },
+        "expected_result": "Diagnostic coverage >= 0.95.",
+        "severity": "MEDIUM",
+        "status": "PASSED",
+        "test_id": "PARITY-007",
+        "test_name": "Overall static implementation coverage"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "DATA_PARITY",
+        "details": "Synthetic data is valid.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "confidence_index": 0.94,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "matchflow": {
+            "additional_rows": 0,
+            "different_rows": 0,
+            "match_percentage": 100.0,
+            "matched_rows": 2,
+            "missing_rows": 0,
+            "rows_compared": 2,
+            "sample_differences": []
+          },
+          "oracle_strength": "STRONG",
+          "reference_error": null,
+          "reference_execution_mode": "RELATIONAL_IR",
+          "reference_status": "PASSED",
+          "synthetic_checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "synthetic_failed_checks": [],
+          "synthetic_status": "PASSED",
+          "target_error": null,
+          "target_status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "expected_result": "Synthetic data is valid.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "DATA-001",
+        "test_name": "Synthetic data validation"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "DATA_PARITY",
+        "details": "Rows: 2",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "confidence_index": 0.94,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "matchflow": {
+            "additional_rows": 0,
+            "different_rows": 0,
+            "match_percentage": 100.0,
+            "matched_rows": 2,
+            "missing_rows": 0,
+            "rows_compared": 2,
+            "sample_differences": []
+          },
+          "oracle_strength": "STRONG",
+          "reference_error": null,
+          "reference_execution_mode": "RELATIONAL_IR",
+          "reference_status": "PASSED",
+          "synthetic_checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "synthetic_failed_checks": [],
+          "synthetic_status": "PASSED",
+          "target_error": null,
+          "target_status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "expected_result": "Rows: 2",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "DATA-002",
+        "test_name": "Reference execution"
+      },
+      {
+        "actual_result": "PASSED",
+        "category": "DATA_PARITY",
+        "details": "Rows: 2",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "confidence_index": 0.94,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "matchflow": {
+            "additional_rows": 0,
+            "different_rows": 0,
+            "match_percentage": 100.0,
+            "matched_rows": 2,
+            "missing_rows": 0,
+            "rows_compared": 2,
+            "sample_differences": []
+          },
+          "oracle_strength": "STRONG",
+          "reference_error": null,
+          "reference_execution_mode": "RELATIONAL_IR",
+          "reference_status": "PASSED",
+          "synthetic_checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "synthetic_failed_checks": [],
+          "synthetic_status": "PASSED",
+          "target_error": null,
+          "target_status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "expected_result": "Rows: 2",
+        "severity": "CRITICAL",
+        "status": "PASSED",
+        "test_id": "DATA-003",
+        "test_name": "Target execution"
+      },
+      {
+        "actual_result": "2",
+        "category": "DATA_PARITY",
+        "details": "At least one row compared.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "confidence_index": 0.94,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "matchflow": {
+            "additional_rows": 0,
+            "different_rows": 0,
+            "match_percentage": 100.0,
+            "matched_rows": 2,
+            "missing_rows": 0,
+            "rows_compared": 2,
+            "sample_differences": []
+          },
+          "oracle_strength": "STRONG",
+          "reference_error": null,
+          "reference_execution_mode": "RELATIONAL_IR",
+          "reference_status": "PASSED",
+          "synthetic_checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "synthetic_failed_checks": [],
+          "synthetic_status": "PASSED",
+          "target_error": null,
+          "target_status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "expected_result": "At least one row compared.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "DATA-004",
+        "test_name": "Rows compared"
+      },
+      {
+        "actual_result": "0",
+        "category": "DATA_PARITY",
+        "details": "No missing rows.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "confidence_index": 0.94,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "matchflow": {
+            "additional_rows": 0,
+            "different_rows": 0,
+            "match_percentage": 100.0,
+            "matched_rows": 2,
+            "missing_rows": 0,
+            "rows_compared": 2,
+            "sample_differences": []
+          },
+          "oracle_strength": "STRONG",
+          "reference_error": null,
+          "reference_execution_mode": "RELATIONAL_IR",
+          "reference_status": "PASSED",
+          "synthetic_checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "synthetic_failed_checks": [],
+          "synthetic_status": "PASSED",
+          "target_error": null,
+          "target_status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "expected_result": "No missing rows.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "DATA-005",
+        "test_name": "Missing rows"
+      },
+      {
+        "actual_result": "0",
+        "category": "DATA_PARITY",
+        "details": "No additional rows.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "confidence_index": 0.94,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "matchflow": {
+            "additional_rows": 0,
+            "different_rows": 0,
+            "match_percentage": 100.0,
+            "matched_rows": 2,
+            "missing_rows": 0,
+            "rows_compared": 2,
+            "sample_differences": []
+          },
+          "oracle_strength": "STRONG",
+          "reference_error": null,
+          "reference_execution_mode": "RELATIONAL_IR",
+          "reference_status": "PASSED",
+          "synthetic_checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "synthetic_failed_checks": [],
+          "synthetic_status": "PASSED",
+          "target_error": null,
+          "target_status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "expected_result": "No additional rows.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "DATA-006",
+        "test_name": "Additional rows"
+      },
+      {
+        "actual_result": "0",
+        "category": "DATA_PARITY",
+        "details": "No different rows.",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "confidence_index": 0.94,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "matchflow": {
+            "additional_rows": 0,
+            "different_rows": 0,
+            "match_percentage": 100.0,
+            "matched_rows": 2,
+            "missing_rows": 0,
+            "rows_compared": 2,
+            "sample_differences": []
+          },
+          "oracle_strength": "STRONG",
+          "reference_error": null,
+          "reference_execution_mode": "RELATIONAL_IR",
+          "reference_status": "PASSED",
+          "synthetic_checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "synthetic_failed_checks": [],
+          "synthetic_status": "PASSED",
+          "target_error": null,
+          "target_status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "expected_result": "No different rows.",
+        "severity": "HIGH",
+        "status": "PASSED",
+        "test_id": "DATA-007",
+        "test_name": "Different rows"
+      },
+      {
+        "actual_result": "100.00%",
+        "category": "DATA_PARITY",
+        "details": "Parity >= 95.00%",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "confidence_index": 0.94,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "matchflow": {
+            "additional_rows": 0,
+            "different_rows": 0,
+            "match_percentage": 100.0,
+            "matched_rows": 2,
+            "missing_rows": 0,
+            "rows_compared": 2,
+            "sample_differences": []
+          },
+          "oracle_strength": "STRONG",
+          "reference_error": null,
+          "reference_execution_mode": "RELATIONAL_IR",
+          "reference_status": "PASSED",
+          "synthetic_checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "synthetic_failed_checks": [],
+          "synthetic_status": "PASSED",
+          "target_error": null,
+          "target_status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "expected_result": "Parity >= 95.00%",
+        "severity": "CRITICAL",
+        "status": "PASSED",
+        "test_id": "DATA-008",
+        "test_name": "MatchFlow functional parity"
+      },
+      {
+        "actual_result": "0.9400",
+        "category": "DATA_PARITY",
+        "details": "Confidence >= 0.60",
+        "duration_seconds": 0.0,
+        "evidence_payload": {
+          "confidence_index": 0.94,
+          "full_reference_coverage": true,
+          "human_review_required": false,
+          "matchflow": {
+            "additional_rows": 0,
+            "different_rows": 0,
+            "match_percentage": 100.0,
+            "matched_rows": 2,
+            "missing_rows": 0,
+            "rows_compared": 2,
+            "sample_differences": []
+          },
+          "oracle_strength": "STRONG",
+          "reference_error": null,
+          "reference_execution_mode": "RELATIONAL_IR",
+          "reference_status": "PASSED",
+          "synthetic_checks": [
+            {
+              "check_name": "COMPARISON_KEYS",
+              "details": "Comparison keys resolve to final target fields through canonical lineage.",
+              "passed": true
+            },
+            {
+              "check_name": "TEST_ID_FORMAT",
+              "details": "All synthetic test IDs use the SYN-NNN format and are unique.",
+              "passed": true
+            },
+            {
+              "check_name": "BOUNDED_DATA",
+              "details": "Generated 5 scenarios and 1000 rows.",
+              "passed": true
+            },
+            {
+              "check_name": "SCHEMA_CONFORMANCE",
+              "details": "All rows conform to canonical metadata.",
+              "passed": true
+            },
+            {
+              "check_name": "SCENARIO_COVERAGE",
+              "details": "Required scenario behaviors are covered.",
+              "passed": true
+            }
+          ],
+          "synthetic_failed_checks": [],
+          "synthetic_status": "PASSED",
+          "target_error": null,
+          "target_status": "PASSED",
+          "unsupported_constructs": []
+        },
+        "expected_result": "Confidence >= 0.60",
+        "severity": "CRITICAL",
+        "status": "PASSED",
+        "test_id": "DATA-009",
+        "test_name": "Confidence index"
+      }
+    ],
+    "unsupported_constructs": []
+  },
+  "validation_workflow_id": "VAL-ecb05eaf-0870-4e6a-8d1b-ef8d2a4bf7cc",
+  "workflow_id": "MIG-9248249c-93a8-4987-9ddb-38fbf4ed6c12"
+}
