@@ -1,0 +1,53 @@
+{
+  "manual_actions": [],
+  "mapping_name": "sales_customer_join_small",
+  "runtime": {
+    "parameters": [
+      {
+        "data_type": "STRING",
+        "default_value": "/opt/abinitio/db",
+        "name": "AI_DB",
+        "scope": null
+      },
+      {
+        "data_type": "STRING",
+        "default_value": "/data/serial",
+        "name": "AI_SERIAL",
+        "scope": null
+      },
+      {
+        "data_type": "STRING",
+        "default_value": "1",
+        "name": "MIN_QTY",
+        "scope": null
+      }
+    ],
+    "target_framework": "PYSPARK",
+    "target_platform": "DATABRICKS"
+  },
+  "source": {
+    "datasets": [
+      {
+        "connection_name": "postgres.dbc",
+        "dataset_type": "SOURCE",
+        "name": "Input_Sales"
+      },
+      {
+        "connection_name": "postgres.dbc",
+        "dataset_type": "SOURCE",
+        "name": "Input_Customers"
+      }
+    ],
+    "name": "Input_Sales"
+  },
+  "target": {
+    "datasets": [
+      {
+        "connection_name": "postgres.dbc",
+        "dataset_type": "TARGET",
+        "name": "Output_Sales_Customer"
+      }
+    ],
+    "name": "Output_Sales_Customer"
+  }
+}
