@@ -1,0 +1,53 @@
+{
+  "manual_actions": [],
+  "mapping_name": "orders_customer_summary",
+  "runtime": {
+    "parameters": [
+      {
+        "data_type": "STRING",
+        "default_value": "/opt/abinitio/db",
+        "name": "AI_DB",
+        "scope": null
+      },
+      {
+        "data_type": "STRING",
+        "default_value": "/data/serial",
+        "name": "AI_SERIAL",
+        "scope": null
+      },
+      {
+        "data_type": "STRING",
+        "default_value": "100",
+        "name": "MIN_ORDER_AMOUNT",
+        "scope": null
+      }
+    ],
+    "target_framework": "PYSPARK",
+    "target_platform": "DATABRICKS"
+  },
+  "source": {
+    "datasets": [
+      {
+        "connection_name": "postgres.dbc",
+        "dataset_type": "SOURCE",
+        "name": "Input_Orders"
+      },
+      {
+        "connection_name": "customers.dat",
+        "dataset_type": "SOURCE",
+        "name": "Input_Customers"
+      }
+    ],
+    "name": "Input_Orders"
+  },
+  "target": {
+    "datasets": [
+      {
+        "connection_name": "postgres.dbc",
+        "dataset_type": "TARGET",
+        "name": "Output_Customer_Year_Summary"
+      }
+    ],
+    "name": "Output_Customer_Year_Summary"
+  }
+}
