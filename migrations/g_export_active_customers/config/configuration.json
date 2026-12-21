@@ -1,0 +1,34 @@
+{
+  "manual_actions": [
+    "Ensure that the target dataset schema matches the expected output, particularly the CUSTOMER_STATUS field.",
+    "Validate that the filtering condition accurately captures all active customers."
+  ],
+  "mapping_name": "g_export_active_customers",
+  "runtime": {
+    "environment": "DATABRICKS",
+    "framework": "PYSPARK",
+    "parameters": [],
+    "target_framework": "PYSPARK",
+    "target_platform": "DATABRICKS"
+  },
+  "source": {
+    "datasets": [
+      {
+        "connection_name": "sample_customer_source",
+        "dataset_type": "SOURCE",
+        "name": "SRC_CUSTOMERS"
+      }
+    ],
+    "name": "SRC_CUSTOMERS"
+  },
+  "target": {
+    "datasets": [
+      {
+        "connection_name": "sample_customer_target",
+        "dataset_type": "TARGET",
+        "name": "TGT_ACTIVE_CUSTOMERS"
+      }
+    ],
+    "name": "TGT_ACTIVE_CUSTOMERS"
+  }
+}
