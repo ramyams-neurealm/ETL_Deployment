@@ -1,0 +1,35 @@
+{
+  "manual_actions": [],
+  "mapping_name": "m_low_customer_status",
+  "runtime": {
+    "parameters": [],
+    "source_datasets": [
+      "SRC_CUSTOMER"
+    ],
+    "target_datasets": [
+      "TGT_CUSTOMER_STATUS"
+    ],
+    "target_framework": "PYSPARK",
+    "target_platform": "DATABRICKS"
+  },
+  "source": {
+    "datasets": [
+      {
+        "connection_name": null,
+        "dataset_type": "SOURCE",
+        "name": "SRC_CUSTOMER"
+      }
+    ],
+    "name": "SRC_CUSTOMER"
+  },
+  "target": {
+    "datasets": [
+      {
+        "connection_name": null,
+        "dataset_type": "TARGET",
+        "name": "TGT_CUSTOMER_STATUS"
+      }
+    ],
+    "name": "TGT_CUSTOMER_STATUS"
+  }
+}
