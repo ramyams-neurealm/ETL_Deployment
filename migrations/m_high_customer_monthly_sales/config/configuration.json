@@ -1,0 +1,34 @@
+{
+  "manual_actions": [],
+  "mapping_name": "m_high_customer_monthly_sales",
+  "runtime": {
+    "parameters": [],
+    "target_framework": "PYSPARK",
+    "target_platform": "DATABRICKS"
+  },
+  "source": {
+    "datasets": [
+      {
+        "connection_name": null,
+        "dataset_type": "SOURCE",
+        "name": "SRC_ORDER"
+      },
+      {
+        "connection_name": null,
+        "dataset_type": "SOURCE",
+        "name": "SRC_CUSTOMER"
+      }
+    ],
+    "name": "SRC_ORDER"
+  },
+  "target": {
+    "datasets": [
+      {
+        "connection_name": null,
+        "dataset_type": "TARGET",
+        "name": "TGT_CUSTOMER_MONTHLY_SALES"
+      }
+    ],
+    "name": "TGT_CUSTOMER_MONTHLY_SALES"
+  }
+}
